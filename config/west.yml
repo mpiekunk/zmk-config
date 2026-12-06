@@ -1,13 +1,73 @@
+# Pins ZMK, Zephyr and everything they import to exact commits, so builds are
+# reproducible while still tracking ZMK main (ZMK releases are infrequent).
+#
+# Pins are managed by pin-west (https://github.com/urob/pin-west): each one
+# carries a trailing comment naming the ref it tracks. `make bump`, or the
+# monthly bump-west workflow, moves every pin to the head of that ref.
+#
+# The repo root is the west workspace (see Makefile):
+#   config/  this manifest + keymap    zmk/ zephyr/ modules/  fetched, gitignored
 manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: urob
-      url-base: https://github.com/urob
+
   projects:
     - name: zmk
-      remote: urob
-      revision: mouse-3.2
+      remote: zmkfirmware
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8 # main (2026-12-06)
       import: app/west.yml
+
+    # Overrides ZMK's own zephyr entry to skip GBs of modules an nRF52840-only
+    # build never uses (extend the allowlist for other hardware). A Zephyr
+    # upgrade is deliberate: move this ref together with the zmk-build-arm tag
+    # in Dockerfile, e.g. `pin-west bump zephyr --ref v4.4.0+zmk-fixes`.
+    - name: zephyr
+      remote: zmkfirmware
+      revision: 10ba6d0cb38bc3d258775d27982f707599320085 # v4.1.0+zmk-fixes (2026-12-06)
+      clone-depth: 1
+      import:
+        name-allowlist:
+          - cmsis
+          - hal_nordic
+          - mbedtls
+          - tinycrypt
+
+    # --- imported projects pinned by pin-west; do not edit ---
+    - name: cmsis # via zephyr (west.yml)
+      url: https://github.com/zephyrproject-rtos/cmsis
+      revision: d1b8b20b6278615b00e136374540eb1c00dcabe7
+      path: modules/hal/cmsis
+      groups: [hal]
+    - name: hal_nordic # via zephyr (west.yml)
+      url: https://github.com/zephyrproject-rtos/hal_nordic
+      revision: 37ca068d7b013fb65a2acc9306bffa48a3e72839
+      path: modules/hal/nordic
+      groups: [hal]
+    - name: hal_stm32 # via zmk (app/west.yml)
+      url: https://github.com/zmkfirmware/hal_stm32
+      revision: 4fcc3a3f32abe1c4cb76d9d1cef967728dd03908
+      path: modules/hal/stm32
+      groups: [hal]
+    - name: lvgl # via zmk (app/west.yml)
+      url: https://github.com/zmkfirmware/lvgl
+      revision: f1db87ee98f1810328a8419572fa42a3b5f352ae
+      path: modules/lib/gui/lvgl
+    - name: mbedtls # via zephyr (west.yml)
+      url: https://github.com/zephyrproject-rtos/mbedtls
+      revision: 4952e1328529ee549d412b498ea71c54f30aa3b1
+      path: modules/crypto/mbedtls
+      groups: [crypto]
+    - name: tinycrypt # via zephyr (west.yml)
+      url: https://github.com/zephyrproject-rtos/tinycrypt
+      revision: 1012a3ebee18c15ede5efc8332ee2fc37817670f
+      path: modules/crypto/tinycrypt
+      groups: [crypto]
+    - name: zmk-studio-messages # via zmk (app/west.yml)
+      url: https://github.com/zmkfirmware/zmk-studio-messages
+      revision: 6cb4c283e76209d59c45fbcb218800cd19e9339d
+      path: modules/msgs/zmk-studio-messages
+    # --- end of imported projects ---
+
   self:
     path: config

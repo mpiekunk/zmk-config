@@ -1,0 +1,120 @@
+# keymap-drawer config for `make draw` (https://github.com/caksoylar/keymap-drawer).
+# Only overrides of the defaults live here; see `keymap dump-config` for the rest.
+parse_config:
+  # Mac modifier glyphs, matching the printed cheat sheets.
+  modifier_fn_map:
+    left_ctrl: "⌃"
+    right_ctrl: "⌃"
+    left_shift: "⇧"
+    right_shift: "⇧"
+    left_alt: "⌥"
+    right_alt: "⌥"
+    left_gui: "⌘"
+    right_gui: "⌘"
+    keycode_combiner: "{mods}+{key}"
+    mod_combiner: "{mod_1}{mod_2}"
+
+  # This dict replaces the default rather than merging with it, so the first
+  # block is copied verbatim from `keymap dump-config`; additions follow.
+  zmk_keycode_map:
+    EXCLAMATION: '!'
+    EXCL: '!'
+    AT_SIGN: '@'
+    AT: '@'
+    HASH: '#'
+    POUND: '#'
+    DOLLAR: $
+    DLLR: $
+    PERCENT: '%'
+    PRCNT: '%'
+    CARET: ^
+    AMPERSAND: '&'
+    AMPS: '&'
+    ASTERISK: '*'
+    ASTRK: '*'
+    STAR: '*'
+    LEFT_PARENTHESIS: (
+    LPAR: (
+    RIGHT_PARENTHESIS: )
+    RPAR: )
+    EQUAL: '='
+    PLUS: +
+    MINUS: '-'
+    UNDERSCORE: _
+    UNDER: _
+    SLASH: /
+    FSLH: /
+    QUESTION: '?'
+    QMARK: '?'
+    BACKSLASH: \
+    BSLH: \
+    PIPE: '|'
+    NON_US_BACKSLASH: \
+    PIPE2: '|'
+    NON_US_BSLH: '|'
+    SEMICOLON: ;
+    SEMI: ;
+    COLON: ':'
+    SINGLE_QUOTE: ''''
+    SQT: ''''
+    APOSTROPHE: ''''
+    APOS: ''''
+    DOUBLE_QUOTES: '"'
+    DQT: '"'
+    COMMA: ','
+    LESS_THAN: <
+    LT: <
+    PERIOD: .
+    DOT: .
+    GREATER_THAN: '>'
+    GT: '>'
+    LEFT_BRACKET: '['
+    LBKT: '['
+    LEFT_BRACE: '{'
+    LBRC: '{'
+    RIGHT_BRACKET: ']'
+    RBKT: ']'
+    RIGHT_BRACE: '}'
+    RBRC: '}'
+    GRAVE: '`'
+    TILDE: '~'
+    NON_US_HASH: '#'
+    NUHS: '#'
+    TILDE2: '~'
+    # additions
+    LSHFT: "⇧"
+    RSHIFT: "⇧"
+    LALT: "⌥"
+    LGUI: "⌘"
+    LCTRL: "⌃"
+    BACKSPACE: "⌫"
+    DEL: "⌦"
+    DELETE: "⌦"
+    RET: "Enter"
+    SPC: "Space"
+    LEFT: "←"
+    RIGHT: "→"
+    UP: "↑"
+    DOWN: "↓"
+    CAPS: "Caps"
+
+  # Custom behaviors the parser can't interpret on its own.
+  raw_binding_map:
+    "&td_caps": {t: "⇧", s: "×2 W-Cap"}
+    "&caps_word": "Caps Word"
+    "&ht_rpt HYPER 0": {t: "Repeat", h: "Hyper"}
+    "&mt MEHK SPC": {t: "Space", h: "Meh"}
+    "&bootloader": "Boot"
+    "&mkp LCLK": "L Click"
+    "&mkp RCLK": "R Click"
+    "&mmv MOVE_UP": "Mouse ↑"
+    "&mmv MOVE_DOWN": "Mouse ↓"
+    "&mmv MOVE_LEFT": "Mouse ←"
+    "&mmv MOVE_RIGHT": "Mouse →"
+    "&msc SCRL_UP": "Scroll ↑"
+    "&msc SCRL_DOWN": "Scroll ↓"
+    "&msc SCRL_LEFT": "Scroll ←"
+    "&msc SCRL_RIGHT": "Scroll →"
+
+draw_config:
+  dark_mode: auto

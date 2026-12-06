@@ -1,0 +1,85 @@
+# Monthly: move every pin in config/west.yml to the head of its tracked ref,
+# build it, and only open/update a PR if the firmware builds. Requires
+# Settings > Actions > General > "Allow GitHub Actions to create and approve
+# pull requests". (PRs opened with the workflow token don't trigger the build
+# workflow, which is why the build happens here first.)
+name: Bump west pins
+
+on:
+  schedule:
+    - cron: "0 5 1 * *" # 1st of the month, 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BRANCH: bump/west-pins
+  TITLE: "chore(deps): bump west manifest pins"
+
+jobs:
+  bump:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .west
+            zmk
+            zephyr
+            modules
+            .build/home
+          key: west-${{ hashFiles('config/west.yml', 'Dockerfile') }}
+          restore-keys: west-
+
+      - name: Bump pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make bump
+
+      - name: Detect changes
+        id: diff
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff
+          fi
+
+      - name: Build bumped firmware
+        if: steps.diff.outputs.changed == 'true'
+        run: make PRISTINE=1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          name: firmware
+          path: firmware/*.uf2
+          if-no-files-found: error
+
+      - name: Open or update pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "$TITLE"
+          git push --force \
+            "https://x-access-token:${GH_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}" \
+            "HEAD:refs/heads/$BRANCH"
+
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          body="Automated \`make bump\`. Firmware built successfully in [this run]($run_url) (download the \`firmware\` artifact there to test before merging)."
+          url="$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')"
+          if [ -n "$url" ]; then
+            gh pr edit "$url" --title "$TITLE" --body "$body"
+          else
+            gh pr create --head "$BRANCH" --base "$GITHUB_REF_NAME" --title "$TITLE" --body "$body"
+          fi
