@@ -62,8 +62,9 @@ draw/lily58.svg: config/lily58.keymap draw/config.yaml .build/west.stamp | image
 		&& keymap -c draw/config.yaml draw -d zmk/app/dts/layouts/kata0510/lily58.dtsi draw/lily58.yaml -o $@'
 
 bump: image ## Move every pin in config/west.yml to the head of its tracked ref
-	GH_TOKEN=$${GH_TOKEN:-$$(gh auth token 2>/dev/null)} \
-		$(RUN) pin-west bump --manifest config/west.yml
+	@token="$${GH_TOKEN:-$$(gh auth token 2>/dev/null)}"; \
+	if [ -n "$$token" ]; then export GH_TOKEN="$$token"; fi; \
+	$(RUN) pin-west bump --manifest config/west.yml
 
 shell: image ## Interactive shell in the build environment
 	mkdir -p .build/home && docker run -it $(DOCKER_OPTS) $(IMAGE) bash
