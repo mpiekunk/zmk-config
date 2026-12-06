@@ -1,0 +1,21 @@
+# Keeps the pinned action SHAs and Dockerfile image digests current.
+# (ZMK/Zephyr pins are handled by the bump-west workflow.)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # Changing the toolchain's Zephyr series is a deliberate upgrade
+      # alongside the zephyr pin in config/west.yml; only take digest updates.
+      - dependency-name: zmkfirmware/zmk-build-arm
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
