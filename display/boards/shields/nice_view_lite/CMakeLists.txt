@@ -1,0 +1,11 @@
+if(CONFIG_ZMK_DISPLAY AND CONFIG_NICE_VIEW_LITE_WIDGET)
+  zephyr_library()
+  zephyr_library_include_directories(${ZEPHYR_LVGL_MODULE_DIR} ${APPLICATION_SOURCE_DIR}/include)
+  zephyr_library_sources(custom_status_screen.c widgets/util.c)
+
+  if(NOT CONFIG_ZMK_SPLIT OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+    zephyr_library_sources(widgets/central.c)
+  else()
+    zephyr_library_sources(widgets/peripheral.c)
+  endif()
+endif()

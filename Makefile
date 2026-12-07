@@ -6,8 +6,9 @@ IMAGE := lily58-zmk-build
 BOARD := nice_nano//zmk
 
 # target -> shield and output file name
-SHIELD_left  := lily58_left nice_view_adapter nice_view
-SHIELD_right := lily58_right nice_view_adapter nice_view
+# nice_view_lite is this repo's own display layout (display/boards/shields).
+SHIELD_left  := lily58_left nice_view_adapter nice_view_lite
+SHIELD_right := lily58_right nice_view_adapter nice_view_lite
 SHIELD_reset := settings_reset
 OUT_left  := lily58_left
 OUT_right := lily58_right
@@ -50,7 +51,7 @@ right: ## Build the right half
 reset: ## Build settings_reset (wipes BLE bonds/split pairing when flashed)
 $(TARGETS): image .build/west.stamp
 	$(RUN) west build $(if $(PRISTINE),-p) -s zmk/app -d .build/$@ -b $(BOARD) -- \
-		-DZMK_CONFIG=$(WS)/config -DSHIELD="$(SHIELD_$@)"
+		-DZMK_CONFIG=$(WS)/config -DZMK_EXTRA_MODULES=$(WS)/display -DSHIELD="$(SHIELD_$@)"
 	@mkdir -p firmware && cp .build/$@/zephyr/zmk.uf2 firmware/$(OUT_$@).uf2
 	@echo "-> firmware/$(OUT_$@).uf2"
 
