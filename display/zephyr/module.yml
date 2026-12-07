@@ -1,0 +1,6 @@
+# Out-of-tree ZMK module holding the nice_view_lite shield (passed to the
+# build via ZMK_EXTRA_MODULES in the Makefile).
+name: nice-view-lite
+build:
+  settings:
+    board_root: .

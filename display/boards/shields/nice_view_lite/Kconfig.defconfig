@@ -1,0 +1,52 @@
+# Display settings copied from ZMK's nice_view shield; only the widget differs.
+
+if SHIELD_NICE_VIEW_LITE
+
+config LS0XX_VCOM_THREAD_PRIO
+    default 11
+
+config LV_Z_VDB_SIZE
+    default 100
+
+config LV_DPI_DEF
+    default 161
+
+config LV_Z_BITS_PER_PIXEL
+    default 1
+
+choice LV_COLOR_DEPTH
+    default LV_COLOR_DEPTH_1
+endchoice
+
+choice ZMK_DISPLAY_WORK_QUEUE
+    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+endchoice
+
+choice ZMK_DISPLAY_STATUS_SCREEN
+    default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+endchoice
+
+config LV_Z_MEM_POOL_SIZE
+    default 8192
+
+config ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    imply NICE_VIEW_LITE_WIDGET
+
+config NICE_VIEW_LITE_WIDGET
+    bool "nice!view lite status widget"
+    select LV_USE_CANVAS
+    select LV_FONT_MONTSERRAT_14
+    select LV_FONT_MONTSERRAT_16
+    select LV_FONT_MONTSERRAT_26
+
+config NICE_VIEW_LITE_WIDGET_INVERTED
+    bool "Invert widget colors (white on black)"
+
+if !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+
+config NICE_VIEW_LITE_WIDGET
+    select ZMK_WPM
+
+endif
+
+endif # SHIELD_NICE_VIEW_LITE
