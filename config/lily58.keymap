@@ -14,7 +14,7 @@
 // misc aliases
 #define MEH(key) LC(LS(LA(key)))         // MEH(key) = Ctrl+Shift+Alt+<key>
 #define MEHK LC(LS(LALT))                // MEHK = Ctrl+Shift+Alt
-#define HYPER LS(LC(LA(LGUI)))           // HYPER = Ctrl+Shift+GUI
+#define HYPER LS(LC(LA(LGUI)))           // HYPER = Ctrl+Shift+Alt+GUI
 #define HYP(key) LS(LC(LA(LG(key))))     // HYP(key) = Ctrl+Shift+Alt+GUI+<key>
 #define LSG(key) LS(LG(key))             // LSG(key) = Shift+GUI+<key>
 #define LCG(key) LC(LG(key))             // LCG(key) = Ctrl+GUI+<key>
