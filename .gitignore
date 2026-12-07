@@ -1,10 +1,10 @@
 *.DS_Store
 
 # west workspace (fetched per config/west.yml)
-.west/
-zmk/
-zephyr/
-modules/
+/.west/
+/zmk/
+/zephyr/
+/modules/
 
 # build output (see Makefile)
 .build/
