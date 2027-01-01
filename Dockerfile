@@ -2,7 +2,7 @@
 # locally and in CI, so both use the exact same toolchain. Dependabot bumps the
 # pinned digests; move the zmk-build-arm tag together with the Zephyr pin in
 # config/west.yml.
-FROM astral/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
+FROM astral/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 FROM zmkfirmware/zmk-build-arm:4.1@sha256:edb1c953438c6f720ddb79c3762f3972013b7fbbaf4fff3592fc869983e7afc5
 
